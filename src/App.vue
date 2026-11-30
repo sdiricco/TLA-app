@@ -3,6 +3,7 @@ import { useAuthStore } from './stores/auth'
 import { useThemeStore } from './stores/theme'
 import PwaUpdatePrompt from './components/pwa/PwaUpdatePrompt.vue'
 import ImpersonationBanner from './components/layout/ImpersonationBanner.vue'
+import ServerWakeUpNotice from './components/layout/ServerWakeUpNotice.vue'
 
 useThemeStore()
 const auth = useAuthStore()
@@ -15,4 +16,5 @@ const auth = useAuthStore()
     <RouterView />
   </div>
   <PwaUpdatePrompt />
+  <ServerWakeUpNotice />
 </template>

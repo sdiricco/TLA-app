@@ -95,6 +95,12 @@ fly secrets set SUPABASE_URL=... SUPABASE_ANON_KEY=... SUPABASE_SECRET_KEY=... D
 fly deploy
 ```
 
+`fly.toml` lets Fly stop the machine when idle (`min_machines_running = 0`), so
+the first request after a pause waits roughly 20 seconds for it to boot. The
+frontend pings `/api/health` at startup to start the boot early and, when an API
+request stays pending for more than 3 seconds without a recent answer, shows a
+notice explaining the wait (`src/services/serverWakeUp.ts`).
+
 ## Database
 
 The backend uses Prisma with PostgreSQL. The schema separates account identity

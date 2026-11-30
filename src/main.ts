@@ -11,6 +11,7 @@ import Lara from '@primeuix/themes/lara';
 import 'primeicons/primeicons.css';
 import './style.css';
 import './pwa';
+import { warmUpServer } from '@/services/serverWakeUp';
 import App from './App.vue';
 import router from './router';
 
@@ -124,6 +125,8 @@ async function enableMocking(): Promise<void> {
 }
 
 await enableMocking();
+// Start booting a sleeping API machine before the first real request needs it.
+warmUpServer();
 
 const app = createApp(App);
 

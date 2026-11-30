@@ -7,6 +7,7 @@ import {
   getImpersonatedUserId,
   IMPERSONATION_HEADER,
 } from './token'
+import { trackServerWakeUp } from './serverWakeUp'
 
 /**
  * Constants
@@ -27,6 +28,8 @@ export const authApiClient = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+trackServerWakeUp(authApiClient)
 
 /**
  * Function: Detect public auth routes

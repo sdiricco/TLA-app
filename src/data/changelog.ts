@@ -13,6 +13,17 @@ export interface ChangelogEntry {
 // the same pull request; see the product changelog policy in AGENTS.md.
 export const changelogEntries: ChangelogEntry[] = [
   {
+    date: '2026-11-30',
+    version: 'Piattaforma 1.2',
+    kind: 'improvement',
+    title: 'Avviso quando il server si sta risvegliando',
+    description: 'Se l’app resta inutilizzata per un po’, il primo accesso può richiedere qualche secondo in più: ora lo spieghiamo.',
+    items: [
+      'Un avviso con indicatore di avanzamento spiega che il server si sta riattivando e quanto manca circa',
+      'Il server inizia a riattivarsi appena apri l’app, così l’attesa all’accesso è più breve',
+    ],
+  },
+  {
     date: '2026-11-29',
     version: 'Piattaforma 1.1',
     kind: 'fix',

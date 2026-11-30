@@ -7,6 +7,7 @@ import {
   getImpersonatedUserId,
   IMPERSONATION_HEADER,
 } from './token';
+import { trackServerWakeUp } from './serverWakeUp';
 import { apiBaseUrl } from '@/constants';
 
 /**
@@ -22,6 +23,8 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+trackServerWakeUp(apiClient);
 
 /**
  * Middleware: Inject the bearer token for secured app endpoints
