@@ -58,6 +58,13 @@ URLs. Registration and resend requests use the browser origin as their callback;
 after verification, the Vue application consumes the Supabase token and shows an
 explicit confirmation result.
 
+## Vercel Frontend Deploy
+
+The Vue application is deployed on Vercel from `master`. `vercel.json` rewrites
+every path to `index.html`, so links shared to a page (for example
+`/tournaments/<id>`) open the app instead of Vercel's 404 page. Static files in
+`dist/` still take precedence over the rewrite.
+
 ## Fly.io Deploy
 
 The backend is prepared for Fly.io with:

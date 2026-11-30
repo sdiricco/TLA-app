@@ -13,6 +13,16 @@ export interface ChangelogEntry {
 // the same pull request; see the product changelog policy in AGENTS.md.
 export const changelogEntries: ChangelogEntry[] = [
   {
+    date: '2026-11-29',
+    version: 'Piattaforma 1.1',
+    kind: 'fix',
+    title: 'Link condivisi sempre raggiungibili',
+    description: 'I link a una pagina dell’app inviati ad altri, per esempio su WhatsApp, si aprono correttamente.',
+    items: [
+      'Aprire il link di un torneo, di un giocatore o della pagina di accesso non mostra più la pagina “non trovata”',
+    ],
+  },
+  {
     date: '2026-11-27',
     version: 'Organizzazioni 1.2',
     kind: 'improvement',
