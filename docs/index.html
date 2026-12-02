@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLA — tennis tournaments, from sign-ups to the final</title>
+<meta name="description" content="TLA (Tennis League Administration) is a web app for clubs and groups of friends who organise tennis tournaments: knockout, round-robin and multi-phase formats, automatic draws with seeds and byes, live results, standings and brackets. Installable as an app, with its source on GitHub.">
+<meta property="og:title" content="TLA — Tennis League Administration">
+<meta property="og:description" content="Organise tennis tournaments: draws, results, standings and brackets in one place.">
+<meta property="og:image" content="https://sdiricco.github.io/TLA-app/assets/overview.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #f5f7f6; --card: #ffffff; --text: #18201c; --muted: #66716b; --line: rgba(0,0,0,.1);
+    --accent: #065f46; --accent-text: #ffffff; --soft: rgba(0,0,0,.05); --code: rgba(0,0,0,.06);
+    --green: #047857;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121614; --card: #1c211e; --text: #f0f3f1; --muted: #9aa49e; --line: rgba(255,255,255,.12);
+            --accent: #bef264; --accent-text: #10241a; --soft: rgba(255,255,255,.06); --code: rgba(255,255,255,.08);
+            --green: #bef264; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; flex-wrap: wrap; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -.01em; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  nav a { text-decoration: none; color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:first-child { margin-left: 0; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 40px 0 28px; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; font-weight: 700; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+         border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 15px; }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+  .btn:hover { filter: brightness(.97); }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sub a { color: var(--muted); }
+  .shot { margin: 44px auto 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.18); background: var(--card); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 64px 0 0; }
+  h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 8px; }
+  .kicker { color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  pre, code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 5px; }
+  pre { background: var(--code); border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 0; }
+  pre span.c { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .phones { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 18px; align-items: center; }
+  .phones .shot { margin: 0; border-radius: 22px; }
+  .phones .text p { color: var(--muted); margin: 0 0 10px; }
+  @media (max-width: 760px) { .phones { grid-template-columns: 1fr 1fr; } .phones .text { grid-column: 1 / -1; } }
+  .caption { color: var(--muted); font-size: 14px; margin: 10px 2px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .honest { border-left: 3px solid var(--line); padding-left: 18px; color: var(--muted); }
+  .honest li { margin: 6px 0; }
+  .honest strong { color: var(--text); }
+  footer { margin-top: 72px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">TLA</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#formats">Formats</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com/sdiricco/TLA-app">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Your club's tournaments,<br><em>from sign-ups to the final.</em></h1>
+    <p class="lead">TLA (Tennis League Administration) is a web app for clubs and groups of friends who run tennis tournaments. Create the event, collect the players, let it draw the bracket, and follow results, standings and the winner in one place.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://tla-app-zeta.vercel.app">Open the app</a>
+      <a class="btn" href="https://tla-app-zeta.vercel.app/login">Look around as a guest</a>
+    </div>
+    <p class="sub">Runs in the browser and installs as an app on iPhone, Android and desktop · Italian interface · <a href="https://github.com/sdiricco/TLA-app">source on GitHub</a></p>
+
+    <div class="shot">
+      <img src="assets/overview.png" alt="TLA dashboard: open sign-ups, tournaments in progress, priorities and upcoming tournaments">
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Less spreadsheet, more tennis.</h2>
+    <p class="kicker">The work an organiser does by hand, from the list of names to the last score, done by the app.</p>
+    <div class="grid">
+      <div class="card"><h3>Automatic draws</h3><p>Seeds are placed where they belong and byes fill the empty slots, so a 12-player event still gets a clean 16-player bracket.</p></div>
+      <div class="card"><h3>Results that move the bracket</h3><p>Enter a score and the winner advances on their own. Round-robin standings recalculate wins, set and game difference straight away.</p></div>
+      <div class="card"><h3>Your rules for the match</h3><p>Two sets out of three with a super tie-break, a single set to six games, and more: each tournament sets its own scoring.</p></div>
+      <div class="card"><h3>Sign-ups with a deadline</h3><p>Open and close the registration window, set a fee and a player limit, and see who is in at a glance.</p></div>
+      <div class="card"><h3>Clubs and private groups</h3><p>Each organisation has its own space, players and tournaments. Make it public and findable on the map, or keep it private and invite with a code.</p></div>
+      <div class="card"><h3>Players and profiles</h3><p>A player registry with clubs and seeds. Players get invites and in-app notifications, and can play and organise with the same account.</p></div>
+      <div class="card"><h3>Guest mode</h3><p>Share a link and anyone can follow published tournaments read-only, without creating an account.</p></div>
+      <div class="card"><h3>Light, dark or automatic</h3><p>A clean interface that follows your system theme, designed for the phone first and comfortable on a large screen.</p></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div>
+        <div class="shot" style="margin:0"><img src="assets/bracket.png" alt="Knockout bracket from the round of 16 to the final, with seeds, byes and scores" loading="lazy"></div>
+        <p class="caption">A 16-player knockout bracket: seeds, byes and scores, updated as matches end.</p>
+      </div>
+      <div>
+        <div class="shot" style="margin:0"><img src="assets/standings.png" alt="Round-robin standings with matches played, wins, losses, set and game difference" loading="lazy"></div>
+        <p class="caption">Round-robin standings with wins, set difference and game difference.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats">
+    <h2>Every format a club actually plays.</h2>
+    <p class="kicker">Pick one when you create the tournament; the draw and the views adapt to it.</p>
+    <table>
+      <tr><th>Format</th><th>How it works</th></tr>
+      <tr><td>Knockout</td><td>Single elimination, from the first round to the final, with seeds and byes placed automatically.</td></tr>
+      <tr><td>Round-robin</td><td>Everyone plays everyone, organised in match days, with live standings.</td></tr>
+      <tr><td>Multi-phase</td><td>A chain of round-robin and knockout phases: for example groups first, then the best players move on to a knockout stage.</td></tr>
+    </table>
+    <div class="shot" style="margin-top:28px"><img src="assets/tournaments.png" alt="Tournament list with status, dates, format and category for each event" loading="lazy"></div>
+    <p class="caption">All tournaments at a glance, filtered by status: upcoming, in progress, completed.</p>
+  </section>
+
+  <section id="mobile">
+    <div class="phones">
+      <div class="shot"><img src="assets/mobile-dashboard.png" alt="TLA on a phone: dashboard" loading="lazy"></div>
+      <div class="shot"><img src="assets/mobile-tournament.png" alt="TLA on a phone: tournament detail with match days" loading="lazy"></div>
+      <div class="text">
+        <h2>Made for the side of the court.</h2>
+        <p>Results get entered right after the match, phone in hand. TLA is a progressive web app: add it to the home screen and it opens full screen, like a native app, with nothing to download from a store.</p>
+        <p>Links to a tournament or a player open directly, so you can share them on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Under the hood</h2>
+    <p class="kicker">A TypeScript monorepo: a Vue single-page app and an Express API on top of PostgreSQL.</p>
+    <table>
+      <tr><th>Layer</th><th>Technology</th></tr>
+      <tr><td>Frontend</td><td>Vue 3, TypeScript, Vite, Pinia, Vue Router, PrimeVue, Tailwind CSS, installable PWA</td></tr>
+      <tr><td>Backend</td><td>Express 5 and TypeScript, with authorisation enforced on the server</td></tr>
+      <tr><td>Data and auth</td><td>Supabase (PostgreSQL and authentication), Prisma, versioned SQL migrations</td></tr>
+      <tr><td>Testing</td><td>Playwright end-to-end tests, Node test runner for the API</td></tr>
+      <tr><td>Hosting</td><td>Vercel for the app, Fly.io for the API, Semantic Release from Conventional Commits</td></tr>
+    </table>
+    <div style="height:28px"></div>
+    <h2 style="font-size:20px">Run it locally</h2>
+    <p class="kicker" style="margin-bottom:14px">Without an API URL the frontend uses a local mock API, so you can try it with no backend.</p>
+    <pre>git clone https://github.com/sdiricco/TLA-app.git
+cd TLA-app
+npm install
+npm run dev          <span class="c"># the app, on http://localhost:5173</span>
+npm run dev:server   <span class="c"># the API, needs a Supabase project in .env</span></pre>
+
+    <div style="height:28px"></div>
+    <h2 style="font-size:20px">The honest part</h2>
+    <ul class="honest">
+      <li><strong>The interface is in Italian.</strong> It was built for Italian clubs and friends; there is no translation yet.</li>
+      <li><strong>The first open can be slow.</strong> The API sleeps when nobody uses it and takes about 20 seconds to wake up. The app tells you when that is happening.</li>
+      <li><strong>Singles only for now.</strong> No doubles, no court booking and no payments.</li>
+      <li><strong>It is a side project</strong>, growing with the tournaments it is used for. Feedback and issues are very welcome.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>TLA · Tennis League Administration · made by <a href="https://github.com/sdiricco">Simone Di Ricco</a></span>
+    <span><a href="https://tla-app-zeta.vercel.app">App</a> · <a href="https://github.com/sdiricco/TLA-app">Source</a> · <a href="https://github.com/sdiricco/TLA-app/issues">Issues</a></span>
+  </footer>
+</div>
+</body>
+</html>
